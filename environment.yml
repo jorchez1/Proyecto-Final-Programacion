@@ -1,0 +1,11 @@
+name: oscilador-avanzada
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10.11
+  - numpy>=1.26
+  - matplotlib>=3.8
+  - pip
+  - pip:
+      - pyinstaller>=6.10

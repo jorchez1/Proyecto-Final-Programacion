@@ -1,0 +1,93 @@
+etiqueta,tema,archivo,linea,comentario
+U1-VECT,Procesamiento vectorial / SIMD / BLAS (NumPy),modelo.py,183,"""""""[U1-VECT] Sin bucles: operaciones de bloque (SIMD / bibliotecas C de NumPy)."
+U1-VECT,Procesamiento vectorial / SIMD / BLAS (NumPy),test_modelo.py,95,"""""""[U1-VECT] [U1-ESCALAR] [U1-ALLCLOSE] Los tres motores calculan lo mismo."""""""
+U1-ESCALAR,Procesamiento escalar (bucle for),modelo.py,205,"""""""[U1-ESCALAR] Procesamiento escalar: un elemento por iteracion (bucle for)."
+U1-ESCALAR,Procesamiento escalar (bucle for),test_modelo.py,95,"""""""[U1-VECT] [U1-ESCALAR] [U1-ALLCLOSE] Los tres motores calculan lo mismo."""""""
+U1-CRONO,"Cronometria empirica (perf_counter, antes/despues)",modelo.py,488,# Cronometria y memoria  [U1-CRONO] [U2-BIGO] [U2-ESPACIAL]
+U1-CRONO,"Cronometria empirica (perf_counter, antes/despues)",modelo.py,525,[U1-CRONO] time.perf_counter() con gc.collect() previo; tracemalloc se activa solo en la
+U1-CRONO,"Cronometria empirica (perf_counter, antes/despues)",test_modelo.py,447,"""""""[U1-CRONO] [U2-BIGO]"""""""
+U1-CRONO,"Cronometria empirica (perf_counter, antes/despues)",test_modelo.py,481,"""""""[U1-CRONO] tracemalloc infla los tiempos: debe estar apagado al cronometrar."""""""
+U1-ALLCLOSE,Verificacion numerica de resultados identicos (allclose),modelo.py,527,[U1-ALLCLOSE] Cada motor se compara contra el vectorizado con np.allclose.
+U1-ALLCLOSE,Verificacion numerica de resultados identicos (allclose),test_modelo.py,95,"""""""[U1-VECT] [U1-ESCALAR] [U1-ALLCLOSE] Los tres motores calculan lo mismo."""""""
+U1-ALLCLOSE,Verificacion numerica de resultados identicos (allclose),test_modelo.py,455,"self.assertTrue(f[""coincide""], f)               # [U1-ALLCLOSE]"
+U2-BIGO,Notacion asintotica: pendiente log-log vs O(n),modelo.py,488,# Cronometria y memoria  [U1-CRONO] [U2-BIGO] [U2-ESPACIAL]
+U2-BIGO,Notacion asintotica: pendiente log-log vs O(n),modelo.py,491,"""""""[U2-BIGO] Pendiente de log(t) vs log(n): ~1 => O(n); ~2 => O(n^2); ~0 => O(1)."""""""
+U2-BIGO,Notacion asintotica: pendiente log-log vs O(n),test_modelo.py,447,"""""""[U1-CRONO] [U2-BIGO]"""""""
+U2-ESPACIAL,"Complejidad espacial (memoria auxiliar, tracemalloc)",modelo.py,185,"[U2-ESPACIAL] Se reutilizan buffers con out=: solo 2 arreglos auxiliares (y, tmp) y"
+U2-ESPACIAL,"Complejidad espacial (memoria auxiliar, tracemalloc)",modelo.py,422,[U2-ESPACIAL] rfft devuelve solo n/2+1 coeficientes (la mitad que fft) y la magnitud se
+U2-ESPACIAL,"Complejidad espacial (memoria auxiliar, tracemalloc)",modelo.py,488,# Cronometria y memoria  [U1-CRONO] [U2-BIGO] [U2-ESPACIAL]
+U2-ESPACIAL,"Complejidad espacial (memoria auxiliar, tracemalloc)",test_modelo.py,136,"""""""[U2-ESPACIAL] [U2-NDARRAY] [U2-STRIDES]"""""""
+U2-NDARRAY,ndarray contiguo vs lista de PyObject,modelo.py,172,"# [U2-NDARRAY] bloque contiguo de float64: 8 bytes/elemento, sin PyObject por dato"
+U2-NDARRAY,ndarray contiguo vs lista de PyObject,modelo.py,500,"""""""[U2-NDARRAY] Mide con tracemalloc lista de floats (PyObject) vs ndarray contiguo."""""""
+U2-NDARRAY,ndarray contiguo vs lista de PyObject,test_modelo.py,136,"""""""[U2-ESPACIAL] [U2-NDARRAY] [U2-STRIDES]"""""""
+U2-STRIDES,Vistas / strides / memoryview sin copiar,modelo.py,207,[U2-STRIDES] memoryview = vista sin copia del buffer de NumPy: acceso escalar rapido
+U2-STRIDES,Vistas / strides / memoryview sin copiar,modelo.py,414,"""""""[U2-STRIDES] Devuelve una VISTA con paso fijo (a[::k]): graficar sin copiar memoria."""""""
+U2-STRIDES,Vistas / strides / memoryview sin copiar,test_modelo.py,136,"""""""[U2-ESPACIAL] [U2-NDARRAY] [U2-STRIDES]"""""""
+U2-MASCARA,Indexacion logica / mascaras booleanas,modelo.py,394,"""""""[U2-MASCARA] Maximos locales con indexacion logica (sin for): compara vistas desplazadas."""""""
+U2-MASCARA,Indexacion logica / mascaras booleanas,modelo.py,405,idx = picos(y)                                       # [U2-MASCARA]
+U2-SLOTS,__slots__ (sin __dict__ por instancia),modelo.py,83,# [U2-SLOTS] __slots__ elimina el __dict__ por instancia (como un struct de C).
+U2-SLOTS,__slots__ (sin __dict__ por instancia),modelo.py,580,[U2-SLOTS]       __slots__: sin diccionario por instancia.
+U2-SLOTS,__slots__ (sin __dict__ por instancia),test_modelo.py,83,def test_sin_dict_por_instancia(self):               # [U2-SLOTS]
+U2-HASH,Tabla hash (dict): O(1) promedio a costa de RAM,modelo.py,435,# Cache de simulaciones  [U2-HASH]
+U2-HASH,Tabla hash (dict): O(1) promedio a costa de RAM,modelo.py,438,"""""""[U2-HASH] dict (tabla hash): busqueda e insercion O(1) promedio a costa de RAM."
+U2-HASH,Tabla hash (dict): O(1) promedio a costa de RAM,test_modelo.py,189,"""""""[U2-HASH]"""""""
+U2-RECURSION,Recursividad divide y venceras,modelo.py,223,"""""""[U2-RECURSION] Divide y venceras: el arreglo se parte por la mitad en cada llamada."
+U2-RECURSION,Recursividad divide y venceras,test_modelo.py,218,"""""""[U2-RECURSION] [U2-CASO-BASE] [U2-STACK] [U2-TCO] [U2-MAESTRO]"""""""
+U2-CASO-BASE,Caso base y convergencia,modelo.py,225,[U2-CASO-BASE] ini == fin: un solo punto -> se calcula y se detiene la recursion.
+U2-CASO-BASE,Caso base y convergencia,modelo.py,314,if lo == hi:                                    # [U2-CASO-BASE]
+U2-CASO-BASE,Caso base y convergencia,test_modelo.py,218,"""""""[U2-RECURSION] [U2-CASO-BASE] [U2-STACK] [U2-TCO] [U2-MAESTRO]"""""""
+U2-STACK,"Call stack, marcos, Stack Overflow",modelo.py,228,[U2-STACK]    Una recursion lineal f(n)->f(n-1) necesitaria n marcos (ver
+U2-STACK,"Call stack, marcos, Stack Overflow",modelo.py,266,"""""""[U2-STACK] Recursion LINEAL f(n)->f(n-1): provoca RecursionError de forma controlada."
+U2-STACK,"Call stack, marcos, Stack Overflow",modelo.py,528,[U2-STACK] Para el recursivo se registra la profundidad maxima real de la pila.
+U2-STACK,"Call stack, marcos, Stack Overflow",test_modelo.py,218,"""""""[U2-RECURSION] [U2-CASO-BASE] [U2-STACK] [U2-TCO] [U2-MAESTRO]"""""""
+U2-TCO,Ausencia de TCO en CPython,modelo.py,268,[U2-TCO] CPython NO optimiza llamadas en cola (se conservan los marcos para tener
+U2-TCO,Ausencia de TCO en CPython,test_modelo.py,218,"""""""[U2-RECURSION] [U2-CASO-BASE] [U2-STACK] [U2-TCO] [U2-MAESTRO]"""""""
+U2-MAESTRO,Teorema Maestro / busqueda binaria O(log n),modelo.py,226,[U2-MAESTRO]  T(n) = 2T(n/2) + O(1)  ->  T(n) = O(n)  (caso 1 del Teorema Maestro).
+U2-MAESTRO,Teorema Maestro / busqueda binaria O(log n),modelo.py,293,"[U2-MAESTRO] Busqueda binaria: T(n) = T(n/2) + O(1)  (a=1, b=2, f(n)=O(1)) -> O(log n),"
+U2-MAESTRO,Teorema Maestro / busqueda binaria O(log n),test_modelo.py,218,"""""""[U2-RECURSION] [U2-CASO-BASE] [U2-STACK] [U2-TCO] [U2-MAESTRO]"""""""
+U3-MVC,Patron MVC: Modelo ciego a la interfaz,modelo.py,14,"# [U3-MVC] El Modelo es ""ciego"" a la interfaz: nunca conoce la Vista ni el Controlador."
+U3-MVC,Patron MVC: Modelo ciego a la interfaz,test_modelo.py,5,[U3-MVC]  Estas pruebas instancian el Modelo SIN Tk ni matplotlib: es la prueba de que el
+U3-MVC,Patron MVC: Modelo ciego a la interfaz,test_modelo.py,377,"""""""[U3-MVC] [U3-OBSERVADOR] [U3-BOVEDA] [U3-TRYCATCH]"""""""
+U3-OBSERVADOR,Variable observadora / patron observador,modelo.py,578,[U3-OBSERVADOR]  patron observador: la Vista/Controlador se suscriben con un callable;
+U3-OBSERVADOR,Variable observadora / patron observador,test_modelo.py,377,"""""""[U3-MVC] [U3-OBSERVADOR] [U3-BOVEDA] [U3-TRYCATCH]"""""""
+U3-BOVEDA,"Boveda de estado (atributos privados, sin globales)",modelo.py,84,"# [U3-BOVEDA] frozen=True: la ""boveda de estado"" es inmutable; solo se reemplaza completa"
+U3-BOVEDA,"Boveda de estado (atributos privados, sin globales)",modelo.py,577,"[U3-BOVEDA]      el estado vive en un atributo privado (`_estado`), sin variables globales."
+U3-BOVEDA,"Boveda de estado (atributos privados, sin globales)",test_modelo.py,78,def test_parametros_inmutables(self):                # [U3-BOVEDA]
+U3-BOVEDA,"Boveda de estado (atributos privados, sin globales)",test_modelo.py,377,"""""""[U3-MVC] [U3-OBSERVADOR] [U3-BOVEDA] [U3-TRYCATCH]"""""""
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,44,# Excepciones propias  [U3-DEFENSIVA]
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,71,# Validacion defensiva  [U3-DEFENSIVA]
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,78,if math.isnan(v) or math.isinf(v):          # [U3-DEFENSIVA] valores indeterminados (NaN/Inf)
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,107,# [U3-DEFENSIVA] factor de dominio fisico: restringe zeta al regimen subamortiguado
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,344,"[U3-DEFENSIVA] Cada `bloque` pasos se verifica que x, v sean finitos; si no -> ErrorNumerico."
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",modelo.py,631,if not np.isfinite(y).all():                      # [U3-DEFENSIVA] NaN/Inf en la salida
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",test_modelo.py,33,"""""""[U3-DEFENSIVA] El Modelo rechaza entradas invalidas con errores controlados."""""""
+U3-DEFENSIVA,"Validacion defensiva (NaN/Inf, dominio fisico)",test_modelo.py,342,def test_divergencia_se_detecta(self):                # [U3-DEFENSIVA]
+U3-TRYCATCH,Manejo de errores con try/except,controlador.py,92,# [U3-TRYCATCH] Captura entradas incompletas o fuera del dominio fisico sin tumbar la GUI
+U3-TRYCATCH,Manejo de errores con try/except,modelo.py,270,[U3-TRYCATCH] El error se captura: el programa sigue vivo y reporta la profundidad.
+U3-TRYCATCH,Manejo de errores con try/except,modelo.py,616,except Exception:                            # [U3-TRYCATCH] un observador roto no
+U3-TRYCATCH,Manejo de errores con try/except,modelo.py,655,"""""""[U3-TRYCATCH] Archivo ausente/danado -> excepciones propias, no un traceback crudo."""""""
+U3-TRYCATCH,Manejo de errores con try/except,test_modelo.py,377,"""""""[U3-MVC] [U3-OBSERVADOR] [U3-BOVEDA] [U3-TRYCATCH]"""""""
+U3-NYQUIST,Criterio de Nyquist-Shannon / aliasing,modelo.py,146,# Criterio de Nyquist-Shannon  [U3-NYQUIST]
+U3-NYQUIST,Criterio de Nyquist-Shannon / aliasing,modelo.py,149,"""""""[U3-NYQUIST] Exige fs > 2*f_max. Devuelve fs/f_d (veces sobre la frecuencia de la senal)."
+U3-NYQUIST,Criterio de Nyquist-Shannon / aliasing,modelo.py,162,"""""""[U3-NYQUIST] Frecuencia aparente (0..fs/2) con que se vera una senal de frecuencia f."""""""
+U3-NYQUIST,Criterio de Nyquist-Shannon / aliasing,test_modelo.py,267,"""""""[U3-NYQUIST]"""""""
+U3-HILO,Hilo secundario: la interfaz no se congela,controlador.py,169,# Ejecucion asincrona en hilo secundario  [U3-HILO] [U3-EVENTOS]
+U3-HILO,Hilo secundario: la interfaz no se congela,modelo.py,342,[U3-HILO] Pensado para ejecutarse en un hilo secundario: no toca ninguna interfaz;
+U3-HILO,Hilo secundario: la interfaz no se congela,test_modelo.py,347,def test_cancelacion_y_progreso(self):                # [U3-HILO]
+U3-HILO,Hilo secundario: la interfaz no se congela,test_modelo.py,362,def test_se_puede_ejecutar_en_hilo_secundario(self):  # [U3-HILO]
+U3-VISTA,"Vista: presenta, no calcula (inmutable)",vista.py,5,"# [U3-VISTA] La Vista presenta datos y captura eventos del usuario, pero NO calcula fisica."
+U3-CONTROLADOR,Controlador: callbacks y enrutamiento,controlador.py,5,"# [U3-CONTROLADOR] Coordina eventos de la Vista, actualiza el Modelo y enruta resultados."
+U3-EVENTOS,Ciclo de eventos (mainloop),controlador.py,169,# Ejecucion asincrona en hilo secundario  [U3-HILO] [U3-EVENTOS]
+U3-EVENTOS,Ciclo de eventos (mainloop),controlador.py,223,# [U3-EVENTOS] Sondeo periodico con after() en el hilo principal de Tk (mainloop)
+U3-EVENTOS,Ciclo de eventos (mainloop),main.py,35,# [U3-EVENTOS] Ciclo principal de eventos de Tkinter (mantiene viva la GUI)
+U3-BIDIR,Sincronizacion bidireccional (DoubleVar + trace),controlador.py,42,# Enlazado de eventos y sincronizacion bidireccional  [U3-BIDIR]
+U3-BIDIR,Sincronizacion bidireccional (DoubleVar + trace),controlador.py,46,# [U3-BIDIR] trace_add detecta cambios desde el Scale o desde codigo
+U3-BIDIR,Sincronizacion bidireccional (DoubleVar + trace),vista.py,155,# [U3-BIDIR] DoubleVar compartida entre Scale (deslizador) y Entry (caja numerica)
+U3-GEOMETRIA,Geometria responsiva (grid / pack con pesos),vista.py,46,# [U3-GEOMETRIA] Geometria responsiva con grid() y pesos (weight) diferenciados:
+U3-MULTIGRAFICA,Dos graficas simultaneas incrustadas,vista.py,128,# [U3-MULTIGRAFICA] Dos subgraficas simultaneas incrustadas en Tk mediante FigureCanvasTkAgg
+U4-RUTAS,Resolucion dinamica de rutas (sys._MEIPASS),main.py,23,# [U4-RUTAS] Carga opcional de icono usando ruta resuelta compatible con sys._MEIPASS
+U4-RUTAS,Resolucion dinamica de rutas (sys._MEIPASS),util_rutas.py,9,# [U4-RUTAS] Resolucion dinamica de rutas compatible con ejecucion normal y PyInstaller (--onefile)
+U4-PRUEBAS,Pruebas unitarias / estres / caja negra,test_modelo.py,7,[U4-PRUEBAS] Ejecutar:  python -m unittest -v test_modelo      (solo biblioteca estandar)
+U4-PRUEBAS,Pruebas unitarias / estres / caja negra,test_oscilador.py,22,"# [U4-PRUEBAS] Suite automatizada de pruebas unitarias, dominio fisico, estres y caja negra"
+U4-ENTORNO,Entorno aislado y manifiestos (requirements / environment.yml),main.py,18,# [U4-ENTORNO] Verifica entorno aislado y disponibilidad de recursos empaquetados
+U4-ENTORNO,Entorno aislado y manifiestos (requirements / environment.yml),util_rutas.py,19,# [U4-ENTORNO] Verificacion de entorno virtual aislado y manifiestos de dependencias
